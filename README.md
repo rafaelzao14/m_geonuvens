@@ -1,50 +1,84 @@
-# Welcome to your Expo app 👋
+# GeoNuvens
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+GeoNuvens e um aplicativo educacional interdisciplinar de Geografia + Programacao para identificacao basica de nuvens. O MVP funciona offline, usa Expo Router e registra observacoes em SQLite local.
 
-## Get started
+## Objetivo
 
-1. Install dependencies
+Permitir que estudantes fotografem ou escolham imagens do ceu, recebam um resultado provavel de genero de nuvem, consultem informacoes climatologicas e salvem um historico local de observacoes.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Como instalar
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+As dependencias principais do MVP sao:
 
-## Learn more
+```bash
+npx expo install expo-camera expo-image-picker expo-media-library expo-file-system expo-sqlite
+npx expo install react-native-view-shot
+npx expo install expo-sharing
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Como rodar
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo start
+```
 
-## Join the community
+Depois, abra no Expo Go, em um simulador ou em um development build.
 
-Join our community of developers creating universal apps.
+## Funcionalidades
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Navegacao por Expo Router usando a pasta `app/`.
+- Tela inicial com acesso a camera, galeria, atlas e historico.
+- Captura de foto com `expo-camera`.
+- Selecao de imagem com `expo-image-picker`.
+- Classificador educacional mock deterministico com suporte a uma ou mais nuvens provaveis por foto.
+- Resultados provaveis com confianca, nivel atmosferico, descricao, caracteristicas visuais e relacao com o tempo.
+- Conferencia humana para confirmar ou corrigir multiplas nuvens observadas.
+- Marca d'agua visual capturada com `react-native-view-shot`.
+- Salvamento na galeria com `expo-media-library`.
+- Historico local offline em `expo-sqlite`.
+- Base local rotulada com sugestoes da IA e validacao humana multirrotulo.
+- Sincronizacao preparada para API online via `EXPO_PUBLIC_GEONUVENS_API_URL`.
+- Atlas com os 10 generos principais de nuvens.
+
+## Limitacoes do MVP
+
+- A identificacao de nuvens ainda e um mock educativo, nao um modelo de IA treinado.
+- A deteccao ainda nao localiza regioes da imagem; ela lista tipos provaveis presentes na foto.
+- A sincronizacao online depende de uma API externa em `POST /observations`.
+- A observacao meteorologica deve ser conferida por humanos, especialmente em contexto escolar.
+- `expo-sharing` esta instalado para evolucao futura, mas nao e usado no fluxo principal deste MVP.
+
+## Proximos passos
+
+- Classificador por perguntas guiadas.
+- Integracao com TensorFlow Lite.
+- API online para receber observacoes corrigidas e treinar modelos melhores no servidor.
+- Atualizacao de modelo local para o app baixar uma versao melhorada quando houver internet.
+- Dashboard do professor para acompanhar turmas e atividades.
+
+## Estrutura principal
+
+```text
+app/
+  _layout.tsx
+  index.tsx
+  camera.tsx
+  gallery.tsx
+  result.tsx
+  atlas.tsx
+  history.tsx
+
+src/
+  data/clouds.ts
+  database/database.ts
+  services/cloudClassifier.ts
+  services/observationService.ts
+  services/watermarkService.ts
+  types/cloud.ts
+  utils/id.ts
+```
+# m_geonuvens
