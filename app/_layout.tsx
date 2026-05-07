@@ -1,24 +1,34 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+import "react-native-reanimated";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { initDatabase } from "@/src/database/database";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    initDatabase();
+  }, []);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    <>
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: "#eaf4fb" },
+          headerTintColor: "#17324d",
+          headerTitleStyle: { fontWeight: "700" },
+          contentStyle: { backgroundColor: "#f7fbff" },
+        }}
+      >
+        <Stack.Screen name="index" options={{ title: "GeoNuvens" }} />
+        <Stack.Screen name="camera" options={{ title: "Câmera" }} />
+        <Stack.Screen name="gallery" options={{ title: "Galeria" }} />
+        <Stack.Screen name="result" options={{ title: "Resultado" }} />
+        <Stack.Screen name="atlas" options={{ title: "Atlas de Nuvens" }} />
+        <Stack.Screen name="atlas-new" options={{ title: "Nova entrada" }} />
+        <Stack.Screen name="history" options={{ title: "Histórico" }} />
       </Stack>
       <StatusBar style="auto" />
-    </ThemeProvider>
+    </>
   );
 }
